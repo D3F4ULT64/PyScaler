@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyscaler"
+version = "1.0.0"
+description = "A desktop image-scaling utility with a real-time preview, aspect-ratio locking, and clipboard support."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "PyScaler Contributors" },
+]
+keywords = ["image", "resize", "scaling", "gui", "pyside6", "pillow", "desktop"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Utilities",
+]
+
+dependencies = [
+    "PySide6>=6.5",
+    "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-timeout>=2.2",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/pyscaler"
+Issues = "https://github.com/yourusername/pyscaler/issues"
+
+[tool.setuptools]
+packages = ["PyScaler", "PyScaler.core", "PyScaler.ui"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+addopts = "-ra"
